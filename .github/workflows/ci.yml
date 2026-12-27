@@ -3,6 +3,7 @@ name: checks
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   fast:
@@ -39,7 +40,11 @@ jobs:
   # A runner with another Xcode or macOS may differ in a few outputs that
   # depend on uninitialised values (see docs/legacy_tools.md, KI-4 and KI-7),
   # so this job is for information only and does not block a pull request.
+  # It is started by hand ("Run workflow" on the Actions page): a macOS
+  # runner is not always free, and a job that waits for one until its
+  # time limit marks the whole push as failed.
   legacy-exact:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 15
     continue-on-error: true
