@@ -12,6 +12,8 @@ authors:
     affiliation: "Institute of Mechanics, Chinese Academy of Sciences"
 repository-code: "https://github.com/YichongChen1997/ScatteringKernels"
 license: GPL-3.0-only
+version: 2.1.0
+date-released: "2026-12-27"
 keywords:
   - gas-surface interaction
   - scattering kernel
