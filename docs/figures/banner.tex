@@ -1,0 +1,73 @@
+% banner.tex -- the banner at the top of README.md and README_zh-CN.md.
+% Build with make_figs.sh, which writes banner_light.svg and banner_dark.svg.
+% It holds no sentence, so both languages use the same file.
+% From data (banner_data.py): the lobe, which is the distribution of reflected
+% directions of Ar on Pt at 1 eV and 60 degrees in the molecular dynamics of
+% LAMMPS_input/Beam_ArPt, and the directions of the two arrows.
+% Schematic, not to scale: the wall atoms, the gas atoms and the length of the
+% arrows.
+% Colours as in chain.tex: purple = atomistic side, orange = scattering data.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc}
+\providecommand{\figtheme}{light}
+\def\themedark{dark}
+\definecolor{cA}{HTML}{8070B0}
+\definecolor{cD}{HTML}{E8893A}
+\ifx\figtheme\themedark
+  \definecolor{page}{HTML}{0D1117}
+  \definecolor{ink}{HTML}{E6EDF3}\definecolor{mute}{HTML}{9198A1}\definecolor{line}{HTML}{8B949E}
+  \colorlet{lobefill}{cD!38!page}\definecolor{lobeline}{HTML}{F0A35E}
+  \definecolor{gas}{HTML}{AEB6BF}\definecolor{rim}{HTML}{4A3F7D}\definecolor{gasrim}{HTML}{6E7781}
+\else
+  \definecolor{ink}{HTML}{24292F}\definecolor{mute}{HTML}{57606A}\definecolor{line}{HTML}{6E7781}
+  \colorlet{lobefill}{cD!30}\definecolor{lobeline}{HTML}{D9772B}
+  \definecolor{gas}{HTML}{9AA3AD}\definecolor{rim}{HTML}{5B506F}\definecolor{gasrim}{HTML}{57606A}
+\fi
+% Soft spheres built from flat discs, pale towards the upper left, so that the
+% SVG holds neither a gradient nor a raster image. \softatom{(x,y)}{radius}{colour}{rim}
+\newcommand{\softatom}[4]{%
+  \fill[#3!82!black] #1 circle[radius=#2];
+  \foreach \k in {1,...,8} {%
+    \pgfmathsetmacro{\rr}{#2*(1-0.105*\k)}%
+    \pgfmathsetmacro{\dx}{-0.050*\k*#2}%
+    \pgfmathsetmacro{\dy}{0.056*\k*#2}%
+    \pgfmathsetmacro{\mix}{104-9*\k}%
+    \fill[#3!\mix!white] ($#1+(\dx,\dy)$) circle[radius=\rr];}%
+  \draw[#4,line width=0.5pt] #1 circle[radius=#2];}
+\newcommand{\wallatom}[2]{\softatom{(#1,#2)}{0.235}{cA}{rim}}
+\newcommand{\gasatom}[1]{\softatom{#1}{0.17}{gas}{gasrim}}
+\input{numbers.tex}
+\newcommand{\XO}{12.15}  % where the beam meets the wall
+\newcommand{\YO}{0.66}
+\newcommand{\RL}{3.55}   % radius of the peak of the lobe, cm
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=5pt,width=4.2pt]}]
+\useasboundingbox (0,0) rectangle (17.3,3.25);
+\clip (0,0) rectangle (17.3,3.25);
+\node[anchor=west,inner sep=0pt,text=ink,font=\fontsize{29}{32}\selectfont\bfseries] at (0.12,1.78) {ScatteringKernels};
+% wall: two layers of an fcc (100) face seen from the side
+\foreach \i in {0,...,18} {\wallatom{8.62+0.47*\i}{-0.07}}
+\foreach \i in {0,...,17} {\wallatom{8.855+0.47*\i}{0.26}}
+\node[anchor=south east,inner sep=0pt,text=mute,font=\fontsize{8}{9.6}\selectfont] at (8.50,0.14) {Pt};
+% reflected directions from molecular dynamics
+\begin{scope}[shift={(\XO,\YO)},x=\RL cm,y=\RL cm]
+  \fill[lobefill] plot file {lobe.dat} -- cycle;
+  \draw[lobeline,line width=1pt,line join=round] plot file {lobe.dat};
+\end{scope}
+% surface normal
+\draw[line,line width=0.5pt,dash pattern=on 2.4pt off 1.8pt] (\XO,\YO) -- ++(0,2.25);
+% incident beam and the most probable reflected direction
+\coordinate (O) at (\XO,\YO);
+\coordinate (I) at ($(O)+({90+\ThetaIn}:3.05)$);
+\coordinate (R) at ($(O)+({90-\ThetaPeak}:4.15)$);
+\draw[ink,line width=1pt,->] ($(I)!0.07!(O)$) -- ($(I)!0.97!(O)$);
+\draw[lobeline,line width=1pt,->] ($(O)!0.875!(R)$) -- ($(O)!0.955!(R)$);
+\gasatom{(I)}
+\gasatom{(R)}
+\node[anchor=south,inner sep=0pt,text=mute,font=\fontsize{8}{9.6}\selectfont] at ($(I)+(0,0.25)$) {Ar, 1\,eV};
+\draw[line,line width=0.5pt] ($(O)+(90:0.85)$) arc[start angle=90,end angle={90+\ThetaIn},radius=0.85];
+\node[inner sep=0pt,text=mute,font=\fontsize{8}{9.6}\selectfont] at ($(O)+({90+0.5*\ThetaIn}:1.14)$) {$\ThetaIn^\circ$};
+\end{tikzpicture}
+\end{document}

@@ -1,4 +1,31 @@
-# ScatteringKernels
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/figures/banner_dark.svg">
+    <img src="docs/figures/banner_light.svg" width="100%" alt="ScatteringKernels. An argon atom strikes a platinum surface at 60 degrees from the normal, and a lobe shows the directions in which 2217 such atoms leave the surface in molecular dynamics.">
+  </picture>
+  <p><b>Gas–surface scattering, from molecular dynamics to DSMC</b></p>
+  <p>
+    <a href="LICENSE.md"><img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-57606A"></a>
+    <a href="https://github.com/YichongChen1997/ScatteringKernels/tags"><img alt="Latest version" src="https://img.shields.io/github/v/tag/YichongChen1997/ScatteringKernels?label=version&color=57606A"></a>
+    <a href="https://github.com/YichongChen1997/ScatteringKernels/actions/workflows/ci.yml"><img alt="Checks" src="https://github.com/YichongChen1997/ScatteringKernels/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+    <a href="https://www.lammps.org"><img alt="Molecular dynamics with LAMMPS" src="https://img.shields.io/badge/MD-LAMMPS-8070B0"></a>
+    <a href="https://sparta.github.io"><img alt="DSMC with SPARTA" src="https://img.shields.io/badge/DSMC-SPARTA-008489"></a>
+  </p>
+  <p>
+    <a href="https://doi.org/10.1016/j.fuel.2022.123259"><img alt="Fuel 2022" src="https://img.shields.io/badge/Fuel-2022-4A3F7D"></a>
+    <a href="https://doi.org/10.1017/jfm.2023.496"><img alt="J. Fluid Mech. 2023" src="https://img.shields.io/badge/J._Fluid_Mech.-2023-4A3F7D"></a>
+    <a href="https://doi.org/10.1103/PhysRevE.109.065308"><img alt="Phys. Rev. E 2024" src="https://img.shields.io/badge/Phys._Rev._E-2024-4A3F7D"></a>
+    <a href="https://doi.org/10.7488/era/5430"><img alt="PhD thesis 2024" src="https://img.shields.io/badge/PhD_thesis-2024-4A3F7D"></a>
+    <a href="https://doi.org/10.1016/j.taml.2026.100738"><img alt="Theor. Appl. Mech. Lett. 2027" src="https://img.shields.io/badge/Theor._Appl._Mech._Lett.-2027-005A5E"></a>
+  </p>
+  <p>
+    <a href="#checks">What can be checked</a>
+    · <a href="#start">Getting started</a>
+    · <a href="#layout">Directories</a>
+    · <a href="#papers">Papers</a>
+    · <a href="README_zh-CN.md">简体中文</a>
+  </p>
+</div>
 
 When a gas is rarefied, the force and the heat that it exchanges with a body depend on how each molecule leaves the surface after striking it. This repository follows that problem from molecular dynamics (MD) to the flow solver. It holds the MD set-ups in which a gas scatters from a given surface, the programs that reduce the trajectories to accommodation coefficients and scattering statistics, and the wall models that pass these on to direct simulation Monte Carlo (DSMC).
 
@@ -8,6 +35,8 @@ When a gas is rarefied, the force and the heat that it exchanges with a body dep
 </picture>
 
 The MD runs use [LAMMPS](https://www.lammps.org) and the DSMC runs use [SPARTA](https://sparta.github.io). Neither solver is distributed here.
+
+<a id="checks"></a>
 
 ## What can be checked
 
@@ -49,6 +78,8 @@ The beam runs, the wall models and the DSMC cases of the 2027 paper are in `LAMM
 
 Two set-ups have no stored answer yet: the rough walls of Chen et al. (2024), which are generated in `initialisation/SurfGenerator` and `initialisation/TypeOfWalls/Explicit_roughness`, and the adsorbed layers in `examples/Fixed_adsorbate` and `examples/Contaminated_adsorbate`.
 
+<a id="start"></a>
+
 ## Getting started
 
 ```bash
@@ -60,6 +91,8 @@ python3 SPARTA_input/tools/fm_analytic.py
 ```
 
 `--depth 1` leaves out about 130 MB of history. The wall models for SPARTA are built as described in [SPARTA_src](SPARTA_src/README.md), and the DSMC cases are run as described in [SPARTA_input](SPARTA_input/README.md).
+
+<a id="layout"></a>
 
 ## What is in each directory
 
@@ -75,7 +108,7 @@ python3 SPARTA_input/tools/fm_analytic.py
 | `SPARTA_input` | SPARTA input decks, the Ar–Pt tables and event library, and the post-processing |
 | `tests` | reference answers and regression checks |
 | `scripts` | helper scripts, including `scripts/rundir.mk` for simulation directories |
-| `docs` | documentation, and the source of the figure above in `docs/figures` |
+| `docs` | documentation, and the sources of the two figures above in `docs/figures`. The lobe in the banner is the molecular dynamics of the beam at 1 eV and 60° in `SPARTA_input/events` |
 | `Makefile` | builds the programs in `tools/` and runs the regression checks |
 
 ![Flowchart showing the steps involved in an MD simulation of gas-surface interactions using LAMMPS.](FlowChart.png)
@@ -96,6 +129,8 @@ The programs are compiled with no flags, as they were for the published
 results. [docs/legacy_tools.md](docs/legacy_tools.md) explains what each one
 computes, which files it reads and writes, how to fill in
 `Specification.dat`, and the known issues.
+
+<a id="papers"></a>
 
 ## Papers
 
