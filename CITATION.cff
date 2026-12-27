@@ -1,0 +1,109 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the paper that describes the part
+  you used. The preferred citation covers the chain from molecular dynamics
+  to DSMC; the earlier papers and the thesis are listed under references.
+title: "ScatteringKernels: gas-surface scattering kernels for molecular dynamics and DSMC"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yichong
+    orcid: "https://orcid.org/0000-0002-2522-3839"
+    affiliation: "Institute of Mechanics, Chinese Academy of Sciences"
+repository-code: "https://github.com/YichongChen1997/ScatteringKernels"
+license: GPL-3.0-only
+keywords:
+  - gas-surface interaction
+  - scattering kernel
+  - accommodation coefficient
+  - rarefied gas dynamics
+  - direct simulation Monte Carlo
+  - molecular dynamics
+  - SPARTA
+  - LAMMPS
+preferred-citation:
+  type: article
+  title: "Structural limitations of gas-surface scattering kernels for rarefied hypersonic aerothermodynamic prediction"
+  authors:
+    - family-names: Chen
+      given-names: Yichong
+    - family-names: Xiao
+      given-names: Tianbai
+    - family-names: Meng
+      given-names: Baoqing
+    - family-names: Zhang
+      given-names: Guan
+    - family-names: Wang
+      given-names: Yong
+    - family-names: Wang
+      given-names: Xu
+    - family-names: Zhang
+      given-names: Yonghao
+  journal: "Theoretical and Applied Mechanics Letters"
+  volume: 17
+  issue: 1
+  start: 100738
+  year: 2027
+  doi: 10.1016/j.taml.2026.100738
+references:
+  - type: article
+    title: "Impact of random nanoscale roughness on gas-scattering dynamics"
+    authors:
+      - family-names: Chen
+        given-names: Yichong
+      - family-names: Gibelli
+        given-names: Livio
+      - family-names: Borg
+        given-names: Matthew K.
+    journal: "Physical Review E"
+    volume: 109
+    issue: 6
+    start: "065308"
+    year: 2024
+    doi: 10.1103/PhysRevE.109.065308
+  - type: thesis
+    title: "Molecular dynamics modelling of gas-surface interactions"
+    authors:
+      - family-names: Chen
+        given-names: Yichong
+    thesis-type: "PhD thesis"
+    institution:
+      name: "The University of Edinburgh"
+    year: 2024
+    doi: 10.7488/era/5430
+  - type: article
+    title: "Impact of surface physisorption on gas scattering dynamics"
+    authors:
+      - family-names: Chen
+        given-names: Yichong
+      - family-names: Gibelli
+        given-names: Livio
+      - family-names: Li
+        given-names: Jun
+      - family-names: Borg
+        given-names: Matthew K.
+    journal: "Journal of Fluid Mechanics"
+    volume: 968
+    start: A4
+    year: 2023
+    doi: 10.1017/jfm.2023.496
+  - type: article
+    title: "Methane scattering on porous kerogen surfaces and its impact on mesopore transport in shale"
+    authors:
+      - family-names: Chen
+        given-names: Yichong
+      - family-names: Li
+        given-names: Jun
+      - family-names: Datta
+        given-names: Saikat
+      - family-names: Docherty
+        given-names: Stephanie Y.
+      - family-names: Gibelli
+        given-names: Livio
+      - family-names: Borg
+        given-names: Matthew K.
+    journal: "Fuel"
+    volume: 316
+    start: 123259
+    year: 2022
+    doi: 10.1016/j.fuel.2022.123259

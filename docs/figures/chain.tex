@@ -1,0 +1,72 @@
+% chain.tex -- the chain covered by this repository, shown at the top of README.md.
+% Build with make_figs.sh, which writes chain_light.svg and chain_dark.svg.
+% A hand-drawn flow chart: it reads no data file. The directory names under each
+% box and the papers on the two bars must be kept in step with README.md.
+% Colours: purple = atomistic side, orange = the scattering data handed over,
+% teal = kinetic side. \figtheme is light (default) or dark.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.92]{newtxtt}
+\usetikzlibrary{arrows.meta,positioning}
+\providecommand{\figtheme}{light}
+\def\themedark{dark}
+\definecolor{cA}{HTML}{8070B0}
+\definecolor{cD}{HTML}{E8893A}
+\definecolor{cK}{HTML}{008489}
+\ifx\figtheme\themedark
+  \definecolor{page}{HTML}{0D1117}   % GitHub dark background, used only for mixing
+  \colorlet{fillA}{cA!34!page}\definecolor{textA}{HTML}{CFC6F2}
+  \colorlet{fillD}{cD!30!page}\definecolor{textD}{HTML}{F5BE8E}
+  \colorlet{fillK}{cK!42!page}\definecolor{textK}{HTML}{8ADADD}
+  \definecolor{ink}{HTML}{E6EDF3}\definecolor{mute}{HTML}{9198A1}\definecolor{line}{HTML}{8B949E}
+\else
+  \colorlet{fillA}{cA!20}\definecolor{textA}{HTML}{4A3F7D}
+  \colorlet{fillD}{cD!24}\definecolor{textD}{HTML}{965825}
+  \colorlet{fillK}{cK!18}\definecolor{textK}{HTML}{005A5E}
+  \definecolor{ink}{HTML}{24292F}\definecolor{mute}{HTML}{57606A}\definecolor{line}{HTML}{6E7781}
+\fi
+\newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\BW}{3.10}   % box width, cm
+\newcommand{\BH}{2.30}   % box height, cm
+\newcommand{\GAP}{0.42}  % gap between boxes, cm
+% \stage{name}{x index}{fill}{title colour}{title}{body}{directories}
+\newcommand{\stage}[7]{%
+  \fill[#3,rounded corners=2.5pt] ({#2*(\BW+\GAP)},0) rectangle ++(\BW,-\BH);
+  \coordinate (#1-w) at ({#2*(\BW+\GAP)},{-0.5*\BH});
+  \coordinate (#1-e) at ({#2*(\BW+\GAP)+\BW},{-0.5*\BH});
+  \coordinate (#1-sw) at ({#2*(\BW+\GAP)},-\BH);
+  \coordinate (#1-se) at ({#2*(\BW+\GAP)+\BW},-\BH);
+  \node[anchor=north west,inner sep=0pt,text width=2.92cm,align=flush left,text=#4,font=\fs{9.0}{11}\bfseries]
+    at ({#2*(\BW+\GAP)+0.16},-0.17) {#5};
+  \node[anchor=north west,inner sep=0pt,text width=2.80cm,align=flush left,text=ink,font=\fs{7.9}{9.9}]
+    at ({#2*(\BW+\GAP)+0.16},-0.66) {#6};
+  \node[anchor=north west,inner sep=0pt,text width=3.05cm,align=flush left,text=mute,font=\fs{7.0}{9.2}\ttfamily]
+    at ({#2*(\BW+\GAP)+0.02},{-\BH-0.12}) {#7};}
+% \paperbar{y}{from}{to}{label}
+\newcommand{\paperbar}[4]{%
+  \draw[line,line width=0.5pt] ([yshift=#1+2.2pt]#2-sw) -- ([yshift=#1]#2-sw) -- ([yshift=#1]#3-se) -- ([yshift=#1+2.2pt]#3-se);
+  \path ([yshift=#1]#2-sw) -- node[below=2.2pt,inner sep=0pt,text=ink,font=\fs{7.9}{9.9}] {#4} ([yshift=#1]#3-se);}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=4.2pt,width=3.6pt]}]
+\stage{s0}{0}{fillA}{textA}{Surface}
+  {crystal walls, smooth, layered or rough; adsorbed layers; kerogen}
+  {initialisation/}
+\stage{s1}{1}{fillA}{textA}{Molecular dynamics}
+  {LAMMPS: a gas between two walls, or a beam fired at a slab}
+  {LAMMPS\_input/\\examples/}
+\stage{s2}{2}{fillD}{textD}{Scattering data}
+  {accommodation coefficients, velocity and angle distributions, event library}
+  {tools/\\LAMMPS\_input/Beam\_ArPt/}
+\stage{s3}{3}{fillK}{textK}{Wall model}
+  {kernels as a LAMMPS wall; MD-resolved CLL, trapping and event resampling for SPARTA}
+  {LAMMPS\_src/\\SPARTA\_src/}
+\stage{s4}{4}{fillK}{textK}{DSMC}
+  {SPARTA: cylinder and flat plate at 7\,km/s; drag, heat flux, pitching moment}
+  {SPARTA\_input/}
+\foreach \a/\b in {s0/s1,s1/s2,s2/s3,s3/s4}
+  \draw[line,line width=0.8pt,->] ([xshift=1.2pt]\a-e) -- ([xshift=-1.2pt]\b-w);
+\paperbar{-29pt}{s0}{s2}{Fuel 2022\quad\textbullet\quad J.~Fluid Mech.\ 2023\quad\textbullet\quad Phys.\ Rev.\ E 2024\quad\textbullet\quad PhD thesis 2024}
+\paperbar{-53pt}{s1}{s4}{Theor.\ Appl.\ Mech.\ Lett.\ 2027}
+\end{tikzpicture}
+\end{document}
